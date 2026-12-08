@@ -1,15 +1,21 @@
 class Solution:
-    def subsets(self, nums):
-        res = []
+    def subsets(self, nums: List[int]) -> List[List[int]]:
 
-        def backtrack(start, subset):
-            res.append(subset[:])
+        result = []
+        path = []
+
+        def backtrack(start):
+
+            result.append(path.copy())
 
             for i in range(start, len(nums)):
-                subset.append(nums[i])
-                backtrack(i + 1, subset)
-                subset.pop()
 
-        backtrack(0, [])
-        return res
-        
+                path.append(nums[i])
+
+                backtrack(i + 1)
+
+                path.pop()
+
+        backtrack(0)
+
+        return result
